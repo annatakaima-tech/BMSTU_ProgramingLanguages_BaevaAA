@@ -18,5 +18,5 @@ while xt <= xe:
         y += an
         if abs(an) < eps:
             break
-    print("I{0:7.2f} I{1:7.4f} I{2:4d} I".format(xt, y, n))
+    print("{0:7.2f} {1:7.4f} {2:4d}".format(xt, y, n))
     xt += dx
