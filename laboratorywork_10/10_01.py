@@ -48,6 +48,6 @@ def read_number(self) -> Token:
                                self.line, self.col)
 
     lexeme = self.src[start:self.pos]
-    kind = "FLOAT" if any(c in ".eE" for c in lexeme) else "INT"
+    kind = "FLOAT" if lexeme[:2].lower() not in ("0x", "0b") and any(c in ".eE" for c in lexeme) else "INT"
 
     return Token(kind, lexeme, line, col)

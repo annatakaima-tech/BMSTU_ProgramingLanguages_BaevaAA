@@ -271,3 +271,13 @@ class Parser:
         raise ParseError(
             f"[{token.line}:{token.col}] Некорректное выражение"
         )
+
+if __name__ == "__main__":
+    from pathlib import Path
+    from pprint import pprint
+    from lexer import tokenize, LexError
+    source = Path(__file__).with_name("test.src").read_text(encoding="utf-8")
+    try:
+        pprint(Parser(tokenize(source)).parse_program(), width=40)
+    except (LexError, ParseError) as e:
+        print(e)
